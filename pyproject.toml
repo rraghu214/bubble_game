@@ -10,7 +10,8 @@ requires-python = ">=3.12"
 dependencies = [
     "opencv-python",
     "mediapipe",
-    "numpy"
+    "numpy",
+    "pygame"
 ]
 
 [tool.uv]

@@ -3,6 +3,12 @@ import mediapipe as mp
 import random
 import time
 import math
+import pygame
+
+# Initialize sound
+pygame.mixer.init()
+pop_sound = pygame.mixer.Sound("pop.wav")  # place a pop.wav in same folder
+sound_on = True
 
 # Mediapipe hand tracking
 mp_hands = mp.solutions.hands
@@ -12,8 +18,10 @@ hands = mp_hands.Hands(max_num_hands=1, min_detection_confidence=0.7)
 
 # Webcam
 cap = cv2.VideoCapture(0)
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 
-# Bubble list (x, y, radius)
+# Bubble list (x, y, radius, color)
 bubbles = []
 
 # Game variables
@@ -21,6 +29,7 @@ spawn_interval = 2.0   # seconds between new bubbles
 last_spawn_time = time.time()
 bubble_growth_rate = 0.95  # spawn interval multiplier (faster over time)
 game_over = False
+score = 0
 
 while True:
     ret, frame = cap.read()
@@ -60,6 +69,7 @@ while True:
             dist = math.hypot(finger_x - bx, finger_y - by)
             if dist < br:  # finger inside bubble
                 bubbles.remove(bubble)  # pop
+                pop_sound.play()
 
     # Check game over (60% screen filled)
     if total_area > 0.6 * (w * h):
