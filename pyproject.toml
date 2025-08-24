@@ -1,0 +1,21 @@
+[project]
+name = "bubble-game"
+version = "0.1.0"
+description = "Hand gesture controlled bubble popping game using OpenCV and Mediapipe"
+authors = [
+    { name = "Raghu Rammohan", email = "rraghu214@outlook.com" }
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "opencv-python",
+    "mediapipe",
+    "numpy"
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest",
+    "black",
+    "isort"
+]
